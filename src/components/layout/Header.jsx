@@ -29,15 +29,15 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
   // prevent redirect loop (chỉ dùng cho root redirect)
   const didRedirectRef = useRef(false);
 
-  // 🔔 Notifications
+ 
   const [loadingNoti, setLoadingNoti] = useState(false);
 
-  // 👤 User dropdown (chỉ cho CUSTOMER)
+
   const [openUserMenu, setOpenUserMenu] = useState(false);
   const userMenuDesktopRef = useRef(null);
   const userMenuMobileRef = useRef(null);
 
-  // 📱 Mobile menu full-screen
+  
   const [openMobile, setOpenMobile] = useState(false);
 
 
@@ -95,7 +95,7 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
   };
 
   /**
-   * ✅ Load notifications only when user changes
+   
    */
   useEffect(() => {
     if (user) {
@@ -104,7 +104,6 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
     }
   }, [user]);
 
-  // ✅ Main useEffect: handle JWT token from URL and listen for changes
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tokenFromUrl = params.get("token");
@@ -130,7 +129,7 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
     }
   }, [isHotelManagerPage, lang, setLang]);
 
-  // ✅ auto redirect by role (redirect ONLY on root pages)
+ 
   useEffect(() => {
     if (!user?.role) return;
 
@@ -171,7 +170,7 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
     return () => window.removeEventListener("open-login", openLoginHandler);
   }, [onOpenLogin]);
 
-  // ✅ FIX: close dropdowns when click outside / ESC
+
   useEffect(() => {
     const onDocClick = (e) => {
       const inDesktop = userMenuDesktopRef.current?.contains(e.target);
@@ -200,7 +199,7 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
     };
   }, []);
 
-  // ✅ FIX: khoá scroll mà không bị “nhảy qua phải”
+
   useEffect(() => {
     const body = document.body;
     const root = document.documentElement;
@@ -269,7 +268,7 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
     location.pathname.startsWith("/guide/schedule") ||
     /^\/guide\/tour\/[^/]+\/schedule\/?$/.test(location.pathname);
 
-  // ✅ NEW: Upcoming active cả ở /guide/upcoming-tours và /guide/tour/:id/participants
+ 
   const isGuideUpcomingActive =
     location.pathname.startsWith("/guide/upcoming-tours") ||
     /^\/guide\/tour\/[^/]+\/participants\/?$/.test(location.pathname);
@@ -367,7 +366,7 @@ export default function Header({ onOpenLogin, onOpenSignup }) {
               if (it.to === "/guide/schedule" && isGuideScheduleActive)
                 return activeLink;
 
-              // ✅ NEW: Upcoming active for both upcoming page + participants page
+             
               if (it.to === "/guide/upcoming-tours" && isGuideUpcomingActive)
                 return activeLink;
 

@@ -24,7 +24,7 @@
             isPositive ? "text-green-600" : "text-red-600"
           }`}
         >
-          {isPositive ? "â–²" : "â–¼"} {Math.abs(changePercent)}% so với tháng trước
+          {isPositive ? "â–²" : "â–¼"} {Math.abs(changePercent)} so với tháng trước
         </p>
       ) : (
         <p className="text-sm text-gray-400">Không có dữ liệu tháng trước</p>
